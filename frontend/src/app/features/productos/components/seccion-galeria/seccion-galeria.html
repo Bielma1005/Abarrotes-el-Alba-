@@ -1,0 +1,23 @@
+<div class="galeria" role="group" aria-label="Secciones de la tienda">
+  @for (s of secciones(); track s.valor) {
+    <button
+      type="button"
+      class="seccion"
+      [class.sin-foto]="sinFoto().has(s.valor)"
+      [class.elegida]="elegida() === s.valor"
+      [attr.aria-pressed]="elegida() === s.valor"
+      [attr.data-seccion]="s.valor"
+      (click)="alTocar(s.valor)"
+    >
+      @if (!sinFoto().has(s.valor)) {
+        <span class="imagen">
+          <img [src]="'secciones/' + s.valor + '.jpg'" alt="" loading="lazy" (error)="alFallarFoto(s.valor)" />
+        </span>
+      }
+      <span class="texto">
+        <strong>{{ s.nombre }}</strong>
+        <small>{{ s.total }} {{ s.total === 1 ? 'producto' : 'productos' }}</small>
+      </span>
+    </button>
+  }
+</div>

@@ -1,0 +1,76 @@
+<header class="encabezado">
+  <div>
+    <h1>Productos</h1>
+    <p>Toca un producto para ver dónde está o cambiarlo de lugar.</p>
+  </div>
+  <button type="button" class="btn btn-primario" (click)="mostrarFormulario.set(true)">
+    Registrar producto
+  </button>
+</header>
+
+<app-search-box
+  placeholder="Buscar producto o marca"
+  [valor]="buscar()"
+  (buscar)="buscar.set($event)"
+/>
+
+<section class="bloque">
+  <h2 class="titulo-bloque">Secciones</h2>
+  <app-seccion-galeria
+    [secciones]="resumenSecciones()"
+    [elegida]="seccion()"
+    (elegir)="elegirSeccion($event)"
+  />
+</section>
+
+<div class="filtros">
+  <label class="campo-categoria">
+    <span class="solo-lector">Categoría</span>
+    <select class="control" (change)="categoria.set($any($event.target).value)">
+      <option value="" [selected]="!categoria()">Todas las categorías</option>
+      @for (c of categoriasDisponibles(); track c) {
+        <option [value]="c" [selected]="categoria() === c">{{ c }}</option>
+      }
+    </select>
+  </label>
+
+  <button
+    type="button"
+    class="filtro"
+    [attr.aria-pressed]="filtro() === 'sin-ubicacion'"
+    (click)="alternarFiltro('sin-ubicacion')"
+  >
+    Sin ubicación
+  </button>
+  <button
+    type="button"
+    class="filtro"
+    [attr.aria-pressed]="filtro() === 'pocas'"
+    (click)="alternarFiltro('pocas')"
+  >
+    Por agotarse
+  </button>
+</div>
+
+@if (servicio.error()) {
+  <p class="estado error">{{ servicio.error() }}</p>
+} @else if (servicio.cargando()) {
+  <p class="estado">Cargando productos…</p>
+} @else {
+  <div class="conteo">
+    <span>{{ resultados().length }} {{ resultados().length === 1 ? 'producto' : 'productos' }}</span>
+    @if (hayFiltros()) {
+      <button type="button" class="btn-texto btn" (click)="limpiar()">Quitar filtros</button>
+    }
+  </div>
+
+  <app-producto-lista
+    [productos]="resultados()"
+    textoVacio="No se encontró ningún producto. Prueba con otra palabra o quita los filtros."
+    (seleccionar)="servicio.abrir($event)"
+  />
+}
+
+@if (mostrarFormulario()) {
+  <app-producto-form (cerrar)="mostrarFormulario.set(false)" />
+}

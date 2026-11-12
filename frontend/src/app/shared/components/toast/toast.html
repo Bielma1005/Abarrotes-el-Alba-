@@ -1,0 +1,8 @@
+<div class="zona" aria-live="polite">
+  @if (avisos.aviso(); as aviso) {
+    <div class="toast" [class.error]="aviso.tipo === 'error'" role="status">
+      <span>{{ aviso.texto }}</span>
+      <button type="button" (click)="avisos.cerrar()" aria-label="Cerrar aviso">×</button>
+    </div>
+  }
+</div>

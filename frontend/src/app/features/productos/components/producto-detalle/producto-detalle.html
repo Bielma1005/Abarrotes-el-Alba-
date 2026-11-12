@@ -1,0 +1,127 @@
+@if (producto(); as p) {
+  <div class="modal-fondo" (click)="cerrar()">
+    <section
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="detalle-titulo"
+      (click)="$event.stopPropagation()"
+    >
+      <header class="modal-cabecera">
+        <h2 id="detalle-titulo">Producto</h2>
+        <button type="button" class="modal-cerrar" (click)="cerrar()" aria-label="Cerrar">×</button>
+      </header>
+
+      <div class="modal-cuerpo">
+        <!-- Datos del producto -->
+        <div class="resumen">
+          <div class="foto">
+            <app-producto-foto [producto]="p" [tamano]="96" />
+            <label class="cambiar-foto">
+              {{ subiendoFoto() ? 'Subiendo…' : p.imagen ? 'Cambiar foto' : 'Agregar foto' }}
+              <input
+                type="file"
+                accept="image/*"
+                class="solo-lector"
+                [disabled]="subiendoFoto()"
+                (change)="subirFoto($event)"
+              />
+            </label>
+          </div>
+
+          <div class="datos">
+            <h3>{{ p.nombre }}</h3>
+            <p class="sub">{{ p.marca }} · {{ p.presentacion }}</p>
+            <p class="precio">{{ p.precio_venta | currency: 'MXN' : 'symbol-narrow' }}</p>
+            <p
+              class="existencias"
+              [class.alerta]="avisoExistencias(p) && p.unidades > 0"
+              [class.agotado]="p.unidades === 0"
+            >
+              {{ p.unidades }} {{ p.unidades === 1 ? 'pieza' : 'piezas' }}
+              @if (avisoExistencias(p) === 'Agotado') { · Agotado }
+            </p>
+          </div>
+        </div>
+
+        <!-- Dónde está ahora -->
+        <div class="actual" [class.vacia]="!tieneUbicacion(p)">
+          <span class="etiqueta">Está en</span>
+          <strong>{{ textoUbicacion(p) }}</strong>
+          @if (p.ubicacion_actualizada) {
+            <span class="fecha">Actualizado {{ haceCuanto(p.ubicacion_actualizada) }}</span>
+          }
+        </div>
+
+        <!-- Cambiar de lugar -->
+        <fieldset class="mover">
+          <legend>Cambiar de lugar</legend>
+
+          <div class="zonas">
+            @for (z of servicio.zonas(); track z) {
+              <button
+                type="button"
+                class="zona"
+                [class.elegida]="!escribiendoOtra() && zona() === z"
+                [attr.aria-pressed]="!escribiendoOtra() && zona() === z"
+                (click)="elegirZona(z)"
+              >
+                {{ z }}
+              </button>
+            }
+            <button
+              type="button"
+              class="zona"
+              [class.elegida]="escribiendoOtra()"
+              [attr.aria-pressed]="escribiendoOtra()"
+              (click)="elegirOtra()"
+            >
+              Otro lugar…
+            </button>
+          </div>
+
+          <div class="extras">
+            @if (escribiendoOtra()) {
+              <label class="campo">
+                <span>Nombre del lugar</span>
+                <input
+                  class="control"
+                  placeholder="Ej. Pasillo 3"
+                  maxlength="40"
+                  [value]="zona()"
+                  (input)="zona.set($any($event.target).value)"
+                  autofocus
+                />
+              </label>
+            }
+
+            <label class="campo estante">
+              <span>Estante <small>(opcional)</small></span>
+              <input
+                class="control"
+                type="number"
+                min="1"
+                inputmode="numeric"
+                placeholder="—"
+                [value]="estante() ?? ''"
+                (input)="cambiarEstante($any($event.target).value)"
+              />
+            </label>
+          </div>
+        </fieldset>
+      </div>
+
+      <footer class="modal-pie">
+        <button type="button" class="btn" (click)="cerrar()">Cancelar</button>
+        <button
+          type="button"
+          class="btn btn-primario"
+          [disabled]="!hayCambios() || guardando()"
+          (click)="guardar()"
+        >
+          {{ guardando() ? 'Guardando…' : 'Guardar ubicación' }}
+        </button>
+      </footer>
+    </section>
+  </div>
+}

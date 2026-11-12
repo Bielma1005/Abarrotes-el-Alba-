@@ -1,0 +1,119 @@
+<div class="modal-fondo" (click)="cerrar.emit()">
+  <form
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="form-titulo"
+    novalidate
+    (click)="$event.stopPropagation()"
+    (submit)="guardar($event)"
+  >
+    <header class="modal-cabecera">
+      <h2 id="form-titulo">Registrar producto</h2>
+      <button type="button" class="modal-cerrar" (click)="cerrar.emit()" aria-label="Cerrar">×</button>
+    </header>
+
+    <div class="modal-cuerpo campos">
+      <label class="campo completo">
+        <span>Nombre</span>
+        <input
+          class="control"
+          maxlength="80"
+          placeholder="Ej. Jabón de barra"
+          autofocus
+          [class.invalido]="intentoGuardar() && errores().nombre"
+          (input)="nombre.set(valor($event))"
+        />
+        @if (intentoGuardar() && errores().nombre) {
+          <span class="error">{{ errores().nombre }}</span>
+        }
+      </label>
+
+      <label class="campo">
+        <span>Marca <small>(opcional)</small></span>
+        <input class="control" maxlength="60" (input)="marca.set(valor($event))" />
+      </label>
+
+      <label class="campo">
+        <span>Presentación <small>(opcional)</small></span>
+        <input class="control" maxlength="40" placeholder="Ej. 500 g" (input)="presentacion.set(valor($event))" />
+      </label>
+
+      <label class="campo">
+        <span>Sección</span>
+        <select class="control" (change)="seccion.set($any(valor($event)))">
+          @for (s of secciones; track s.valor) {
+            <option [value]="s.valor">{{ s.nombre }}</option>
+          }
+        </select>
+      </label>
+
+      <label class="campo">
+        <span>Categoría</span>
+        <input
+          class="control"
+          list="categorias-existentes"
+          maxlength="40"
+          placeholder="Ej. Limpieza"
+          [class.invalido]="intentoGuardar() && errores().categoria"
+          (input)="categoria.set(valor($event))"
+        />
+        <datalist id="categorias-existentes">
+          @for (c of servicio.categorias(); track c) {
+            <option [value]="c"></option>
+          }
+        </datalist>
+        @if (intentoGuardar() && errores().categoria) {
+          <span class="error">{{ errores().categoria }}</span>
+        }
+      </label>
+
+      <label class="campo">
+        <span>Precio de venta</span>
+        <input
+          class="control"
+          type="number"
+          min="0"
+          step="0.50"
+          inputmode="decimal"
+          placeholder="$0.00"
+          [class.invalido]="intentoGuardar() && errores().precio"
+          (input)="precio.set(valor($event))"
+        />
+        @if (intentoGuardar() && errores().precio) {
+          <span class="error">{{ errores().precio }}</span>
+        }
+      </label>
+
+      <label class="campo">
+        <span>Piezas en tienda</span>
+        <input
+          class="control"
+          type="number"
+          min="0"
+          inputmode="numeric"
+          value="0"
+          [class.invalido]="intentoGuardar() && errores().unidades"
+          (input)="unidades.set(valor($event))"
+        />
+      </label>
+
+      <label class="campo completo">
+        <span>¿Dónde está?</span>
+        <select class="control" (change)="zona.set(valor($event))">
+          <option [value]="sinUbicacion">Todavía no tiene lugar</option>
+          @for (z of servicio.zonas(); track z) {
+            <option [value]="z">{{ z }}</option>
+          }
+        </select>
+      </label>
+    </div>
+
+    <footer class="modal-pie">
+      <button type="button" class="btn" (click)="cerrar.emit()">Cancelar</button>
+      <button type="submit" class="btn btn-primario" [disabled]="guardando()">
+        {{ guardando() ? 'Guardando…' : 'Registrar' }}
+      </button>
+    </footer>
+  </form>
+</div>

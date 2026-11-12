@@ -1,0 +1,136 @@
+.lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  overflow: hidden;
+
+  li + li {
+    border-top: 1px solid var(--borde);
+  }
+}
+
+.fila {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) 200px 90px 20px;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 10px 16px;
+  border: none;
+  background: none;
+  text-align: left;
+
+  &:hover {
+    background: var(--superficie-suave);
+  }
+}
+
+.sin-ubicacion .fila {
+  grid-template-columns: 52px minmax(0, 1fr) 90px 20px;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.nombre {
+  font-weight: 600;
+}
+
+.detalle {
+  font-size: 0.88rem;
+  color: var(--texto-suave);
+
+  b {
+    color: var(--texto);
+  }
+}
+
+.existencias {
+  margin-top: 2px;
+  font-size: 0.8rem;
+  color: var(--verde);
+
+  &.alerta {
+    font-weight: 700;
+    color: var(--ambar);
+  }
+
+  &.agotado {
+    font-weight: 700;
+    color: var(--rojo);
+  }
+}
+
+.ubicacion {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--texto);
+
+  &.vacia {
+    color: var(--texto-suave);
+    font-weight: 400;
+  }
+
+  svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+  }
+}
+
+.precio {
+  text-align: right;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.flecha {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--borde-fuerte);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.vacio {
+  margin: 0;
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--texto-suave);
+  background: var(--superficie);
+  border: 1px dashed var(--borde-fuerte);
+  border-radius: var(--radio);
+}
+
+// ----- Celular: la ubicación baja debajo del nombre -----
+@media (max-width: 640px) {
+  .fila,
+  .sin-ubicacion .fila {
+    grid-template-columns: 52px minmax(0, 1fr) auto;
+    grid-template-areas:
+      'foto info precio'
+      'foto ubicacion ubicacion';
+    gap: 2px 12px;
+    padding: 12px;
+  }
+
+  app-producto-foto { grid-area: foto; align-self: start; }
+  .info { grid-area: info; }
+  .precio { grid-area: precio; align-self: start; }
+  .ubicacion { grid-area: ubicacion; margin-top: 4px; font-size: 0.88rem; }
+  .flecha { display: none; }
+}

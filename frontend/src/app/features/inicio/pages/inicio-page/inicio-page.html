@@ -1,0 +1,46 @@
+<header class="encabezado">
+  <div>
+    <p class="ceja">ABARROTES EL ALBA <span aria-hidden="true">/</span> CONTROL DE TIENDA</p>
+    <h1>Consulta rápida</h1>
+    <p>Precios, existencias y ubicación de tus productos.</p>
+  </div>
+</header>
+
+<section class="panel-busqueda" aria-labelledby="titulo-busqueda">
+  <div class="encabezado-busqueda">
+    <div>
+      <span class="etiqueta">BUSCADOR</span>
+      <h2 id="titulo-busqueda">¿Qué producto necesitas?</h2>
+    </div>
+    <p>Busca por nombre o marca</p>
+  </div>
+  <form class="buscar" (submit)="$event.preventDefault()">
+    <div class="caja">
+      <app-search-box
+        placeholder="Ej. aceite, jabón, galletas..."
+        (buscar)="texto.set($event)"
+        (enviar)="irABuscar($event)"
+      />
+    </div>
+    <button type="button" class="btn btn-primario" (click)="irABuscar(texto())">Buscar productos</button>
+  </form>
+</section>
+
+@if (servicio.error()) {
+  <p class="error">{{ servicio.error() }}</p>
+} @else {
+  <section class="recientes">
+    <div class="titulo-seccion">
+      <div>
+        <span class="etiqueta">ACTIVIDAD RECIENTE</span>
+        <h2>Últimos cambios de ubicación</h2>
+      </div>
+      <a routerLink="/ubicaciones">Ver todas las ubicaciones <span aria-hidden="true">→</span></a>
+    </div>
+    <app-producto-lista
+      [productos]="recientes()"
+      textoVacio="Todavía no se ha cambiado de lugar ningún producto."
+      (seleccionar)="servicio.abrir($event)"
+    />
+  </section>
+}

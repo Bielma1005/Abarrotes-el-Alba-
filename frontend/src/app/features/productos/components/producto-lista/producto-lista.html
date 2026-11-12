@@ -1,0 +1,49 @@
+@if (productos().length) {
+  <ul class="lista" [class.sin-ubicacion]="!mostrarUbicacion()">
+    @for (p of productos(); track p.id) {
+      <li>
+        <button type="button" class="fila" (click)="seleccionar.emit(p)">
+          <app-producto-foto [producto]="p" [tamano]="52" />
+
+          <span class="info">
+            <span class="nombre">{{ p.nombre }}</span>
+            <span class="detalle">
+              {{ p.marca }} · {{ p.presentacion }}
+              @if (!mostrarUbicacion() && p.ubicacion.estante) {
+                · <b>Estante {{ p.ubicacion.estante }}</b>
+              }
+            </span>
+            <span
+              class="existencias"
+              [class.alerta]="avisoExistencias(p) && p.unidades > 0"
+              [class.agotado]="p.unidades === 0"
+            >
+              {{ p.unidades }} {{ p.unidades === 1 ? 'pieza disponible' : 'piezas disponibles' }}
+              @if (p.unidades === 0) {
+                · Agotado
+              } @else if (avisoExistencias(p)) {
+                · Por agotarse
+              }
+            </span>
+          </span>
+
+          @if (mostrarUbicacion()) {
+            <span class="ubicacion" [class.vacia]="!tieneUbicacion(p)">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" />
+                <circle cx="12" cy="9.5" r="2.5" />
+              </svg>
+              {{ textoUbicacion(p) }}
+            </span>
+          }
+
+          <span class="precio">{{ p.precio_venta | currency: 'MXN' : 'symbol-narrow' }}</span>
+
+          <svg class="flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+        </button>
+      </li>
+    }
+  </ul>
+} @else {
+  <p class="vacio">{{ textoVacio() }}</p>
+}

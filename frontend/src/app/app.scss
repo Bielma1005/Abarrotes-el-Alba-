@@ -1,0 +1,28 @@
+.app {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: 100vh;
+}
+
+.contenido {
+  min-width: 0;
+  width: 100%;
+  max-width: 1240px;
+  padding: 40px 48px 56px;
+}
+
+@media (max-width: 860px) {
+  .app {
+    display: block;
+  }
+
+  .contenido {
+    padding: 24px 20px 40px;
+  }
+}
+
+@media (max-width: 560px) {
+  .contenido {
+    padding: 20px 14px 32px;
+  }
+}

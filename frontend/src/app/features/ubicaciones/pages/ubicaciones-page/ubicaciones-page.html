@@ -1,0 +1,72 @@
+<header class="encabezado">
+  <div>
+    <h1>Ubicaciones</h1>
+    <p>Un vistazo a las zonas de la tienda y los productos que hay en cada una.</p>
+  </div>
+</header>
+
+<div class="distribucion">
+  <section class="mapa-panel" aria-labelledby="titulo-mapa">
+    <div class="mapa-encabezado">
+      <div>
+        <span class="etiqueta">PLANO DE TIENDA</span>
+        <h2 id="titulo-mapa">Explora las zonas</h2>
+      </div>
+      <span class="orientacion">Esquema orientativo</span>
+    </div>
+
+    <div class="mapa" role="group" aria-label="Mapa esquemático de las zonas de la tienda">
+      @for (z of zonasMapa(); track z.nombre) {
+        <button
+          type="button"
+          class="zona"
+          [style.grid-area]="z.area"
+          [class.elegida]="elegida() === z.nombre"
+          [attr.aria-pressed]="elegida() === z.nombre"
+          (click)="elegida.set(z.nombre)"
+        >
+          <span class="zona-punto" aria-hidden="true"></span>
+          <strong>{{ z.nombre }}</strong>
+          <span class="zona-total">{{ z.total }} {{ z.total === 1 ? 'producto' : 'productos' }}</span>
+          @if (z.muestras.length) {
+            <span class="muestras" aria-hidden="true">
+              @for (producto of z.muestras; track producto.id) {
+                <app-producto-foto [producto]="producto" [tamano]="30" />
+              }
+            </span>
+          }
+        </button>
+      }
+    </div>
+    <div class="frente" aria-hidden="true"><span></span> Frente de la tienda</div>
+
+    <button
+      type="button"
+      class="zona sin"
+      [class.elegida]="elegida() === sinUbicacion"
+      [attr.aria-pressed]="elegida() === sinUbicacion"
+      (click)="elegida.set(sinUbicacion)"
+    >
+      <strong>Sin ubicación</strong>
+      <span>{{ totalSinUbicacion() }} {{ totalSinUbicacion() === 1 ? 'producto' : 'productos' }}</span>
+    </button>
+  </section>
+
+  <section class="panel" aria-live="polite">
+    <h2>{{ elegida() === sinUbicacion ? 'Sin ubicación' : elegida() }}</h2>
+    <p class="sub">
+      @if (elegida() === sinUbicacion) {
+        Productos a los que todavía no se les ha asignado un lugar.
+      } @else {
+        Toca un producto para cambiarlo de lugar.
+      }
+    </p>
+
+    <app-producto-lista
+      [productos]="productosDeZona()"
+      [mostrarUbicacion]="false"
+      textoVacio="No hay productos registrados en esta zona."
+      (seleccionar)="servicio.abrir($event)"
+    />
+  </section>
+</div>

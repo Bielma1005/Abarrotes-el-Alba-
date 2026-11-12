@@ -1,0 +1,14 @@
+Fotos de las secciones de la tienda
+===================================
+
+Pon aquí una foto de cada sección con estos nombres exactos:
+
+  abarrotes.jpg
+  ferreteria.jpg
+  ropa.jpg
+  mezcal.jpg
+  tipicos.jpg
+
+Se muestran en las tarjetas de "Secciones" de la página Productos.
+Si una foto no existe, la tarjeta se muestra solo con el nombre.
+Tamaño recomendado: 600 x 300 píxeles (horizontal).

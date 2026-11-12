@@ -1,0 +1,22 @@
+:host {
+  display: block;
+  flex-shrink: 0;
+  width: var(--tam);
+  height: var(--tam);
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--superficie-suave);
+  border: 1px solid var(--borde);
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  &.foto {
+    object-fit: contain;
+    background: #fff;
+  }
+}

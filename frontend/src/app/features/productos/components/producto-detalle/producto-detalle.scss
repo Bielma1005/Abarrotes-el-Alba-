@@ -1,0 +1,157 @@
+.resumen {
+  display: flex;
+  gap: 16px;
+}
+
+.foto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.cambiar-foto {
+  position: relative;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--marino);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+
+  &:focus-within {
+    outline: 2px solid var(--marino);
+    outline-offset: 2px;
+  }
+}
+
+.datos {
+  min-width: 0;
+
+  h3 {
+    font-size: 1.15rem;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.sub {
+  color: var(--texto-suave);
+}
+
+.precio {
+  margin-top: 8px !important;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--marino);
+}
+
+.existencias {
+  font-size: 0.92rem;
+  color: var(--verde);
+
+  &.alerta {
+    color: var(--ambar);
+    font-weight: 600;
+  }
+
+  &.agotado {
+    color: var(--rojo);
+    font-weight: 600;
+  }
+}
+
+.actual {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 20px 0;
+  padding: 12px 14px;
+  border-radius: var(--radio);
+  background: var(--dorado-claro);
+
+  strong {
+    font-size: 1.05rem;
+  }
+
+  &.vacia {
+    background: var(--superficie-suave);
+
+    strong {
+      color: var(--texto-suave);
+      font-weight: 600;
+    }
+  }
+}
+
+.etiqueta {
+  font-size: 0.88rem;
+  color: var(--texto-suave);
+}
+
+.fecha {
+  flex-basis: 100%;
+  font-size: 0.82rem;
+  color: var(--texto-suave);
+}
+
+.mover {
+  margin: 0;
+  padding: 0;
+  border: none;
+
+  legend {
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+}
+
+.zonas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.zona {
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 1px solid var(--borde-fuerte);
+  border-radius: var(--radio);
+  background: var(--superficie);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.2;
+
+  &:hover {
+    background: var(--superficie-suave);
+  }
+
+  &.elegida {
+    border-color: var(--marino);
+    background: var(--marino);
+    color: #fff;
+  }
+}
+
+.extras {
+  display: flex;
+  gap: 12px;
+  margin-top: 14px;
+
+  .campo {
+    flex: 1;
+  }
+
+  .estante {
+    flex: 0 0 120px;
+  }
+}
+
+@media (max-width: 560px) {
+  .zonas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

@@ -1,0 +1,50 @@
+<aside class="sidebar">
+  <a class="marca" routerLink="/inicio">
+    <img src="logo-el-alba.png" alt="" />
+    <span>
+      <strong>El Alba</strong>
+      <small>Abarrotes</small>
+    </span>
+  </a>
+
+  <nav aria-label="Secciones">
+    @for (enlace of enlaces; track enlace.ruta) {
+      <a [routerLink]="enlace.ruta" routerLinkActive="activo" ariaCurrentWhenActive="page">
+        {{ enlace.texto }}
+      </a>
+    }
+  </nav>
+
+  <section class="turno" aria-label="Persona en turno">
+    @if (turno.persona(); as persona) {
+      <div class="turno-estado">
+        <span class="turno-punto" aria-hidden="true"></span>
+        <div>
+          <span class="turno-etiqueta">EN TURNO</span>
+          <strong>{{ persona }}</strong>
+        </div>
+      </div>
+      <button type="button" class="turno-cerrar" (click)="turno.cerrar()">Terminar turno</button>
+    } @else {
+      <div class="turno-titulo">
+        <span class="turno-punto" aria-hidden="true"></span>
+        <strong>¿Quién está atendiendo?</strong>
+      </div>
+      <form class="turno-formulario" (submit)="iniciarTurno($event)">
+        <label class="solo-lector" for="nombre-turno">Nombre de quien inicia el turno</label>
+        <input
+          id="nombre-turno"
+          type="text"
+          maxlength="60"
+          autocomplete="off"
+          placeholder="Escribe su nombre"
+          [value]="nombre()"
+          (input)="actualizarNombre($event)"
+        />
+        <button type="submit">Iniciar turno</button>
+      </form>
+      <small class="turno-ayuda">Solo para identificar a quien está en tienda.</small>
+    }
+  </section>
+
+</aside>

@@ -1,7 +1,8 @@
-import { CurrencyPipe } from '@angular/common';
-import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
+import { CurrencyPipe, DatePipe } from '@angular/common';
+import { Component, computed, effect, inject, linkedSignal, signal } from '@angular/core';
 
 import { AvisosService } from '../../../../core/services/avisos.service';
+import { AuthService, CambioUbicacionHistorial } from '../../../../core/services/auth.service';
 import { haceCuanto } from '../../../../shared/utils/fechas';
 import { SIN_UBICACION } from '../../models/producto.model';
 import { ProductosService } from '../../services/productos.service';
@@ -14,16 +15,20 @@ import { ProductoFoto } from '../producto-foto/producto-foto';
  */
 @Component({
   selector: 'app-producto-detalle',
-  imports: [CurrencyPipe, ProductoFoto],
+  imports: [CurrencyPipe, DatePipe, ProductoFoto],
   templateUrl: './producto-detalle.html',
   styleUrl: './producto-detalle.scss',
   host: { '(document:keydown.escape)': 'cerrar()' },
 })
 export class ProductoDetalle {
   servicio = inject(ProductosService);
+  private auth = inject(AuthService);
   private avisos = inject(AvisosService);
 
   producto = this.servicio.seleccionado;
+  historial = signal<CambioUbicacionHistorial[]>([]);
+  historialCargando = signal(false);
+  historialError = signal('');
 
   // Lo que se va eligiendo en el formulario (se reinicia al abrir otro producto)
   zona = linkedSignal(() => {
@@ -38,6 +43,28 @@ export class ProductoDetalle {
 
   guardando = signal(false);
   subiendoFoto = signal(false);
+
+  constructor() {
+    effect((onCleanup) => {
+      const producto = this.producto();
+      this.historial.set([]);
+      this.historialError.set('');
+      if (!producto) return;
+
+      this.historialCargando.set(true);
+      const solicitud = this.auth.historialProducto(producto.id).subscribe({
+        next: (cambios) => {
+          this.historial.set(cambios);
+          this.historialCargando.set(false);
+        },
+        error: () => {
+          this.historialError.set('No se pudo cargar el historial de cambios.');
+          this.historialCargando.set(false);
+        },
+      });
+      onCleanup(() => solicitud.unsubscribe());
+    });
+  }
 
   hayCambios = computed(() => {
     const p = this.producto();

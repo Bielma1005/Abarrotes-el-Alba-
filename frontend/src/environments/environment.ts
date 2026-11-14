@@ -1,3 +1,5 @@
+const protocoloApi = window.location.protocol === 'https:' ? 'https:' : 'http:';
+
 export const environment = {
-  apiUrl: 'http://127.0.0.1:8000',
+  apiUrl: `${protocoloApi}//${window.location.hostname}:8000`,
 };

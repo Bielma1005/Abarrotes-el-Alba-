@@ -1,11 +1,16 @@
-<div class="app">
-  <app-sidebar />
-
-  <main class="contenido">
+@if (auth.usuario(); as usuario) {
+  @if (!usuario.debe_cambiar_contrasena) {
+    <div class="app">
+      <app-sidebar />
+      <main class="contenido">
+        <router-outlet />
+      </main>
+    </div>
+    <app-producto-detalle />
+  } @else {
     <router-outlet />
-  </main>
-</div>
-
-<!-- Ventana del producto: se abre desde cualquier página -->
-<app-producto-detalle />
+  }
+} @else {
+  <router-outlet />
+}
 <app-toast />

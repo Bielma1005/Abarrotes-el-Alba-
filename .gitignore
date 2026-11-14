@@ -1,5 +1,7 @@
 # Python
 backend/venv/
+backend/.env
+backend/data/*.sqlite3
 __pycache__/
 *.pyc
 

@@ -1,7 +1,7 @@
-import { Component, inject, signal } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 
-import { TurnoService } from '../../core/services/turno.service';
+import { AuthService } from '../../core/services/auth.service';
 
 @Component({
   selector: 'app-sidebar',
@@ -10,8 +10,8 @@ import { TurnoService } from '../../core/services/turno.service';
   styleUrl: './sidebar.scss',
 })
 export class Sidebar {
-  turno = inject(TurnoService);
-  nombre = signal('');
+  auth = inject(AuthService);
+  private router = inject(Router);
 
   enlaces = [
     { ruta: '/inicio', texto: 'Inicio' },
@@ -19,12 +19,8 @@ export class Sidebar {
     { ruta: '/ubicaciones', texto: 'Ubicaciones' },
   ];
 
-  actualizarNombre(evento: Event) {
-    this.nombre.set((evento.target as HTMLInputElement).value);
-  }
-
-  iniciarTurno(evento: SubmitEvent) {
-    evento.preventDefault();
-    this.turno.iniciar(this.nombre());
+  cerrarSesion() {
+    this.auth.cerrarSesion();
+    void this.router.navigateByUrl('/login');
   }
 }

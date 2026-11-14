@@ -69,121 +69,45 @@ nav {
   }
 }
 
-.turno {
+.cuenta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  margin-top: auto;
   padding: 14px 12px;
   border: 1px solid var(--borde);
   border-radius: 10px;
   background: linear-gradient(145deg, #f2f7f3, #fcf8ed);
-}
-
-.turno-titulo,
-.turno-estado {
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
-}
-
-.turno-titulo {
-  align-items: center;
-  color: var(--texto);
-  font-size: 0.88rem;
-}
-
-.turno-estado > div {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  min-width: 0;
 
   strong {
     overflow-wrap: anywhere;
     color: var(--marino);
     font-size: 1rem;
   }
+
+  button {
+    margin-top: 6px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--marino);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    &:hover {
+      color: var(--marino-hover);
+    }
+  }
 }
 
-.turno-punto {
-  flex: 0 0 8px;
-  width: 8px;
-  height: 8px;
-  margin-top: 5px;
-  border-radius: 50%;
-  background: var(--verde);
-  box-shadow: 0 0 0 3px rgba(63, 128, 92, 0.12);
-}
-
-.turno-etiqueta {
+.cuenta-etiqueta {
   color: var(--texto-suave);
   font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.1em;
-}
-
-.turno-formulario {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 11px;
-
-  input {
-    width: 100%;
-    min-width: 0;
-    min-height: 40px;
-    padding: 0 10px;
-    border: 1px solid var(--borde-fuerte);
-    border-radius: 7px;
-    background: var(--superficie);
-    font-size: 0.88rem;
-
-    &:focus {
-      outline: 2px solid rgba(40, 116, 86, 0.22);
-      border-color: var(--marino);
-    }
-  }
-
-  button,
-  + .turno-ayuda {
-    font: inherit;
-  }
-
-  button {
-    min-height: 38px;
-    border: 1px solid var(--borde);
-    border-radius: 7px;
-    background: #eaf3ed;
-    color: var(--marino);
-    font-size: 0.86rem;
-    font-weight: 600;
-
-    &:hover {
-      border-color: var(--borde-fuerte);
-      background: #e1eee5;
-    }
-  }
-}
-
-.turno-ayuda {
-  display: block;
-  margin-top: 8px;
-  color: var(--texto-suave);
-  font-size: 0.72rem;
-  line-height: 1.35;
-}
-
-.turno-cerrar {
-  margin: 11px 0 0 17px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--marino);
-  font-size: 0.8rem;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-
-  &:hover {
-    color: var(--marino-hover);
-  }
 }
 
 // ----- Celular: barra arriba con pestañas -----
@@ -225,25 +149,11 @@ nav {
     }
   }
 
-  .turno {
-    padding: 10px 12px;
-  }
-
-  .turno-formulario {
+  .cuenta {
     flex-direction: row;
-
-    input {
-      flex: 1;
-    }
-
-    button {
-      padding: 0 12px;
-      white-space: nowrap;
-    }
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 0 0 10px;
   }
-
-  .turno-ayuda {
-    display: none;
-  }
-
 }

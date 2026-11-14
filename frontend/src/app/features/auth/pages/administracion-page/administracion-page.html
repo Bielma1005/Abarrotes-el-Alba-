@@ -1,0 +1,144 @@
+<header class="encabezado">
+  <div>
+    <h1>Personal</h1>
+    <p>Crea y administra las cuentas del equipo de la tienda.</p>
+  </div>
+</header>
+
+<section class="alta panel" aria-labelledby="titulo-alta">
+  <div class="titulo">
+    <span class="etiqueta">ACCESO DEL EQUIPO</span>
+    <h2 id="titulo-alta">Agregar empleado</h2>
+    <p>La contraseña temporal se cambia al primer inicio de sesión.</p>
+  </div>
+
+  <form (submit)="$event.preventDefault(); crearEmpleado()">
+    <label>
+      <span>Nombre de la persona</span>
+      <input
+        type="text"
+        maxlength="100"
+        autocomplete="off"
+        required
+        [value]="nombre()"
+        (input)="nombre.set($any($event.target).value)"
+      />
+    </label>
+    <label>
+      <span>Nombre de usuario</span>
+      <input
+        type="text"
+        maxlength="60"
+        pattern="[A-Za-z0-9._-]{3,60}"
+        autocomplete="off"
+        required
+        [value]="usuario()"
+        (input)="usuario.set($any($event.target).value)"
+      />
+      <small>Usa 3 o más letras, números, puntos, guiones o guiones bajos.</small>
+    </label>
+    <label>
+      <span>Contraseña temporal</span>
+      <input
+        type="password"
+        minlength="12"
+        maxlength="128"
+        autocomplete="new-password"
+        required
+        [value]="contrasenaTemporal()"
+        (input)="contrasenaTemporal.set($any($event.target).value)"
+      />
+      <small>Mínimo 12 caracteres. Entrégala directamente a la persona.</small>
+    </label>
+    @if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    }
+    <button class="btn-crear" type="submit" [disabled]="guardando()">
+      {{ guardando() ? 'Creando cuenta…' : 'Crear cuenta' }}
+    </button>
+  </form>
+
+  @if (credencialCreada(); as credencial) {
+    <div class="confirmacion" role="status">
+      <div>
+        <strong>Cuenta creada</strong>
+        <span>Usuario: <b>{{ credencial.usuario }}</b></span>
+        <span>Contraseña temporal: <b>{{ credencial.contrasena }}</b></span>
+        <small>Compártela en privado. La persona deberá cambiarla al entrar.</small>
+      </div>
+      <button
+        type="button"
+        class="cerrar-confirmacion"
+        aria-label="Cerrar confirmación"
+        (click)="credencialCreada.set(null)"
+      >
+        ×
+      </button>
+    </div>
+  }
+</section>
+
+<section class="lista-personal" aria-labelledby="titulo-personal">
+  <div class="titulo-lista">
+    <div>
+      <span class="etiqueta">CUENTAS</span>
+      <h2 id="titulo-personal">Personal de la tienda</h2>
+    </div>
+    @if (cargando()) {
+      <span class="estado-carga">Cargando…</span>
+    }
+  </div>
+
+  @if (usuarios().length) {
+    <ul class="usuarios">
+      @for (persona of usuarios(); track persona.id) {
+        <li>
+          <div class="persona">
+            <span class="avatar" aria-hidden="true">{{ persona.nombre.slice(0, 1).toUpperCase() }}</span>
+            <span class="datos">
+              <strong>{{ persona.nombre }}</strong>
+              <small>@{{ persona.usuario }} · {{ persona.rol }}</small>
+            </span>
+          </div>
+          <div class="acciones">
+            @if (!persona.activo) {
+              <span class="inactivo">Desactivada</span>
+            } @else if (persona.debe_cambiar_contrasena) {
+              <span class="pendiente">Debe cambiar contraseña</span>
+            } @else {
+              <span class="activa">Activa</span>
+            }
+            @if (persona.rol === 'empleado') {
+              <button type="button" (click)="cambiarEstado(persona)">
+                {{ persona.activo ? 'Desactivar' : 'Reactivar' }}
+              </button>
+              <button type="button" (click)="mostrarRestablecimiento(persona)">
+                Restablecer contraseña
+              </button>
+            }
+          </div>
+          @if (restablecerId() === persona.id) {
+            <form class="restablecer-form" (submit)="$event.preventDefault(); restablecer(persona)">
+              <label>
+                <span>Nueva contraseña temporal para {{ persona.nombre }}</span>
+                <input
+                  type="password"
+                  minlength="12"
+                  maxlength="128"
+                  autocomplete="new-password"
+                  required
+                  [value]="contrasenaTemporal()"
+                  (input)="contrasenaTemporal.set($any($event.target).value)"
+                />
+              </label>
+              <button type="submit" [disabled]="guardando()">Asignar contraseña</button>
+              <button type="button" (click)="cancelarRestablecimiento()">Cancelar</button>
+            </form>
+          }
+        </li>
+      }
+    </ul>
+  } @else if (!cargando()) {
+    <p class="vacio">Todavía no hay cuentas de personal.</p>
+  }
+</section>

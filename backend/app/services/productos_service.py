@@ -6,7 +6,7 @@ from fastapi import HTTPException
 from app.data.productos_data import productos_db
 from app.data.zonas_data import SIN_UBICACION, zonas_db
 from app.models.producto_model import Producto, ProductoCreate, Seccion, UbicacionUpdate
-from app.services import imagenes_service
+from app.services import auth_service, imagenes_service
 
 
 def _normalizar(texto: str) -> str:
@@ -60,16 +60,41 @@ def obtener_producto_por_id(producto_id: int) -> Producto:
     return _a_producto(_buscar_registro(producto_id))
 
 
-def actualizar_ubicacion(producto_id: int, datos: UbicacionUpdate) -> Producto:
+def actualizar_ubicacion(producto_id: int, datos: UbicacionUpdate, usuario: dict) -> Producto:
     producto = _buscar_registro(producto_id)
+    ubicacion_nueva = datos.zona.strip()
+    ubicacion_actual = producto["ubicacion"]
+    if ubicacion_actual["zona"] == ubicacion_nueva and ubicacion_actual["estante"] == datos.estante:
+        return _a_producto(producto)
+
+    actualizado_en = datetime.now().astimezone()
+
+    auth_service.guardar_cambio_ubicacion(
+        producto_id,
+        usuario,
+        ubicacion_actual["zona"],
+        ubicacion_actual["estante"],
+        ubicacion_nueva,
+        datos.estante,
+        actualizado_en.isoformat(),
+    )
 
     producto["ubicacion"] = {
-        "zona": datos.zona.strip(),
+        "zona": ubicacion_nueva,
         "estante": datos.estante,
     }
-    producto["ubicacion_actualizada"] = datetime.now().astimezone()
+    producto["ubicacion_actualizada"] = actualizado_en
 
     return _a_producto(producto)
+
+
+def aplicar_ubicaciones_guardadas() -> None:
+    guardadas = auth_service.ubicaciones_guardadas()
+    for producto in productos_db:
+        ubicacion = guardadas.get(producto["id"])
+        if ubicacion:
+            producto["ubicacion"] = {"zona": ubicacion["zona"], "estante": ubicacion["estante"]}
+            producto["ubicacion_actualizada"] = datetime.fromisoformat(ubicacion["actualizado_en"])
 
 
 def crear_producto(datos: ProductoCreate) -> Producto:

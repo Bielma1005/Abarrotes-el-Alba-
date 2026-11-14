@@ -53,6 +53,35 @@
           }
         </div>
 
+        <section class="historial" aria-labelledby="historial-titulo">
+          <h3 id="historial-titulo">Cambios de ubicación</h3>
+          @if (historialCargando()) {
+            <p class="historial-estado">Cargando historial…</p>
+          } @else if (historialError()) {
+            <p class="historial-error" role="alert">{{ historialError() }}</p>
+          } @else if (historial().length) {
+            <ol>
+              @for (cambio of historial(); track cambio.id) {
+                <li>
+                  <strong>{{ cambio.nombre_usuario }}</strong>
+                  <span>
+                    {{ cambio.zona_anterior }}
+                    @if (cambio.estante_anterior) { · Estante {{ cambio.estante_anterior }} }
+                    <span aria-hidden="true">→</span>
+                    {{ cambio.zona_nueva }}
+                    @if (cambio.estante_nuevo) { · Estante {{ cambio.estante_nuevo }} }
+                  </span>
+                  <time [attr.datetime]="cambio.cambiado_en">
+                    {{ cambio.cambiado_en | date: 'd MMM y, HH:mm' }}
+                  </time>
+                </li>
+              }
+            </ol>
+          } @else {
+            <p class="historial-estado">Aún no hay cambios registrados.</p>
+          }
+        </section>
+
         <!-- Cambiar de lugar -->
         <fieldset class="mover">
           <legend>Cambiar de lugar</legend>

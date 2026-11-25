@@ -1,0 +1,48 @@
+<main class="acceso">
+  <section class="panel">
+    <span class="etiqueta">SEGURIDAD DE LA CUENTA</span>
+    <h1>Crea tu contraseña personal</h1>
+    <p>La contraseña temporal debe cambiarse antes de usar el sistema.</p>
+
+    <form (submit)="$event.preventDefault(); guardar()">
+      <label>
+        <span>Contraseña temporal o actual</span>
+        <input
+          type="password"
+          autocomplete="current-password"
+          required
+          [value]="actual()"
+          (input)="actual.set($any($event.target).value)"
+        />
+      </label>
+      <label>
+        <span>Nueva contraseña</span>
+        <input
+          type="password"
+          autocomplete="new-password"
+          minlength="12"
+          required
+          [value]="nueva()"
+          (input)="nueva.set($any($event.target).value)"
+        />
+      </label>
+      <label>
+        <span>Confirma la nueva contraseña</span>
+        <input
+          type="password"
+          autocomplete="new-password"
+          minlength="12"
+          required
+          [value]="confirmar()"
+          (input)="confirmar.set($any($event.target).value)"
+        />
+      </label>
+      @if (error()) {
+        <p class="error" role="alert">{{ error() }}</p>
+      }
+      <button type="submit" [disabled]="enviando()">
+        {{ enviando() ? 'Guardando…' : 'Guardar contraseña' }}
+      </button>
+    </form>
+  </section>
+</main>

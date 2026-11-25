@@ -20,8 +20,8 @@ def registrar_producto(datos: ProductoCreate) -> Producto:
     return productos_service.crear_producto(datos)
 
 
-def mover_producto(producto_id: int, datos: UbicacionUpdate) -> Producto:
-    return productos_service.actualizar_ubicacion(producto_id, datos)
+def mover_producto(producto_id: int, datos: UbicacionUpdate, usuario: dict) -> Producto:
+    return productos_service.actualizar_ubicacion(producto_id, datos, usuario)
 
 
 def listar_categorias(seccion: Seccion | None) -> list[str]:

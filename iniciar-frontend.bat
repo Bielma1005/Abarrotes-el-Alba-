@@ -9,7 +9,8 @@ if not exist node_modules (
 
 echo.
 echo  Abriendo la app en http://localhost:4200
+echo  Para telefonos en la misma red, abre la app con la IP de esta computadora y permite el puerto 4200 en el firewall.
 echo  Para detenerla presiona Ctrl + C
 echo.
-call npx ng serve --open
+call npx ng serve --host 0.0.0.0 --open
 pause

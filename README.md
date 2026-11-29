@@ -50,6 +50,11 @@ Después de confirmar que el primer inicio de sesión funciona, elimina
 `ADMIN_PASSWORD` de `backend\.env`; ya no se necesita y el hash queda en SQLite.
 **No compartas ni subas `backend\.env` a GitHub.**
 
+Cada persona que clone el proyecto debe crear su propio `backend\.env`; su primer
+usuario y contraseña serán solo para su instalación local. Git no comparte cuentas
+ni contraseñas: para probar el inicio de sesión, cada colaboradora configura sus
+propias credenciales en ese archivo.
+
 **Terminal 1 — backend**
 
 ```bash

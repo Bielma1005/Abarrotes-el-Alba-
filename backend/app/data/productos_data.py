@@ -1356,7 +1356,7 @@ productos_db = [
     # ===================== FERRETERÍA =====================
     # Tomado de las remisiones de Mack Ferre (Megacentro), sep–oct 2026.
     # "precio_venta": el anotado a mano en la remisión o, si no había, uno sugerido
-    # (ver ferreteria_revisar.csv). "clave_proveedor" sirve para volver a pedirlo.
+    # (ver ferreteria_revisar.csv). "codigo_proveedor" y "clave_proveedor" son los de Truper/Megacentro.
     {
         "id": 113,
         "nombre": "Mango de madera para hacha media y entera",
@@ -1368,6 +1368,7 @@ productos_db = [
         "precio_venta": 207.00,
         "unidades": 1,
         "ubicacion": {"zona": "Sin asignar", "estante": None},
+        "codigo_proveedor": "102960",
         "clave_proveedor": "MG-ML/LEM",
     },
     {
@@ -1381,6 +1382,7 @@ productos_db = [
         "precio_venta": 262.00,
         "unidades": 1,
         "ubicacion": {"zona": "Sin asignar", "estante": None},
+        "codigo_proveedor": "102792",
         "clave_proveedor": "MG-ZP-5M",
     },
     {
@@ -1394,6 +1396,7 @@ productos_db = [
         "precio_venta": 246.00,
         "unidades": 1,
         "ubicacion": {"zona": "Sin asignar", "estante": None},
+        "codigo_proveedor": "102763",
         "clave_proveedor": "MG-ACO-2/3",
     },
     {
@@ -1407,6 +1410,7 @@ productos_db = [
         "precio_venta": 56.00,
         "unidades": 2,
         "ubicacion": {"zona": "Sin asignar", "estante": None},
+        "codigo_proveedor": "15906",
         "clave_proveedor": "MG-MD-4",
     },
     {
@@ -1420,6 +1424,7 @@ productos_db = [
         "precio_venta": 183.00,
         "unidades": 2,
         "ubicacion": {"zona": "Sin asignar", "estante": None},
+        "codigo_proveedor": "18460",
         "clave_proveedor": "T-67",
     },
     {
@@ -1433,6 +1438,7 @@ productos_db = [
         "precio_venta": 32.00,
         "unidades": 3,
         "ubicacion": {"zona": "Sin asignar", "estante": None},
+        "codigo_proveedor": "23078",
         "clave_proveedor": "CUCH-M80",
     },
     {
@@ -1446,6 +1452,7 @@ productos_db = [
         "precio_venta": 27.00,
         "unidades": 3,
         "ubicacion": {"zona": "Sin asignar", "estante": None},
+        "codigo_proveedor": "23079",
         "clave_proveedor": "CUCH-M51",
     },
     {
@@ -1459,6 +1466,7 @@ productos_db = [
         "precio_venta": 135.00,
         "unidades": 2,
         "ubicacion": {"zona": "Sin asignar", "estante": None},
+        "codigo_proveedor": "103829",
         "clave_proveedor": "ENC-23E",
     },
     {
@@ -1472,6 +1480,7 @@ productos_db = [
         "precio_venta": 56.00,
         "unidades": 4,
         "ubicacion": {"zona": "Sin asignar", "estante": None},
+        "codigo_proveedor": "25131",
         "clave_proveedor": "GAS-125",
     },
     {
@@ -1485,6 +1494,7 @@ productos_db = [
         "precio_venta": 159.00,
         "unidades": 1,
         "ubicacion": {"zona": "Sin asignar", "estante": None},
+        "codigo_proveedor": "11986",
         "clave_proveedor": "MECH-65R",
     },
     {
@@ -1498,6 +1508,7 @@ productos_db = [
         "precio_venta": 23.00,
         "unidades": 3,
         "ubicacion": {"zona": "Sin asignar", "estante": None},
+        "codigo_proveedor": "29922",
         "clave_proveedor": "ENC-13",
     },
     {
@@ -1511,6 +1522,7 @@ productos_db = [
         "precio_venta": 44.00,
         "unidades": 1,
         "ubicacion": {"zona": "Sin asignar", "estante": None},
+        "codigo_proveedor": "44458",
         "clave_proveedor": "ALRE-151",
     },
     {
@@ -1524,6 +1536,7 @@ productos_db = [
         "precio_venta": 2023.00,
         "unidades": 1,
         "ubicacion": {"zona": "Sin asignar", "estante": None},
+        "codigo_proveedor": "11740",
         "clave_proveedor": "CAT-45ND",
     },
     {
@@ -1537,6 +1550,7 @@ productos_db = [
         "precio_venta": 24.00,
         "unidades": 8,
         "ubicacion": {"zona": "Sin asignar", "estante": None},
+        "codigo_proveedor": "12506",
         "clave_proveedor": "M-33B",
     },
     {
@@ -1550,6 +1564,7 @@ productos_db = [
         "precio_venta": 13.00,
         "unidades": 8,
         "ubicacion": {"zona": "Sin asignar", "estante": None},
+        "codigo_proveedor": "12501",
         "clave_proveedor": "M-22",
     },
     {
@@ -1563,6 +1578,7 @@ productos_db = [
         "precio_venta": 10.00,
         "unidades": 8,
         "ubicacion": {"zona": "Sin asignar", "estante": None},
+        "codigo_proveedor": "20521",
         "clave_proveedor": "M-22P",
     },
     {
@@ -1576,6 +1592,7 @@ productos_db = [
         "precio_venta": 24.00,
         "unidades": 8,
         "ubicacion": {"zona": "Sin asignar", "estante": None},
+        "codigo_proveedor": "12502",
         "clave_proveedor": "M-33V",
     },
     {
@@ -1589,6 +1606,7 @@ productos_db = [
         "precio_venta": 21.00,
         "unidades": 10,
         "ubicacion": {"zona": "Sin asignar", "estante": None},
+        "codigo_proveedor": "46207",
         "clave_proveedor": "CLR-A",
     },
     {
@@ -1602,6 +1620,7 @@ productos_db = [
         "precio_venta": 24.00,
         "unidades": 10,
         "ubicacion": {"zona": "Sin asignar", "estante": None},
+        "codigo_proveedor": "46122",
         "clave_proveedor": "CL-H",
     },
     {
@@ -1615,6 +1634,7 @@ productos_db = [
         "precio_venta": 17.50,
         "unidades": 10,
         "ubicacion": {"zona": "Sin asignar", "estante": None},
+        "codigo_proveedor": "46201",
         "clave_proveedor": "CLR-S",
     },
     {
@@ -1628,6 +1648,7 @@ productos_db = [
         "precio_venta": 104.00,
         "unidades": 3,
         "ubicacion": {"zona": "Sin asignar", "estante": None},
+        "codigo_proveedor": "29088",
         "clave_proveedor": "LI-CA-90RP",
     },
     {
@@ -1641,6 +1662,7 @@ productos_db = [
         "precio_venta": 119.00,
         "unidades": 5,
         "ubicacion": {"zona": "Sin asignar", "estante": None},
+        "codigo_proveedor": "29089",
         "clave_proveedor": "LI-CA-125RP",
     },
     {
@@ -1654,6 +1676,7 @@ productos_db = [
         "precio_venta": 72.00,
         "unidades": 2,
         "ubicacion": {"zona": "Sin asignar", "estante": None},
+        "codigo_proveedor": "46225",
         "clave_proveedor": "LED-170",
     },
     {
@@ -1667,6 +1690,7 @@ productos_db = [
         "precio_venta": 145.00,
         "unidades": 2,
         "ubicacion": {"zona": "Sin asignar", "estante": None},
+        "codigo_proveedor": "46227",
         "clave_proveedor": "LED-350",
     },
     {
@@ -1680,6 +1704,7 @@ productos_db = [
         "precio_venta": 37.00,
         "unidades": 6,
         "ubicacion": {"zona": "Sin asignar", "estante": None},
+        "codigo_proveedor": "27164",
         "clave_proveedor": "LED-150FB",
     },
     {
@@ -1693,6 +1718,7 @@ productos_db = [
         "precio_venta": 140.00,
         "unidades": 5,
         "ubicacion": {"zona": "Sin asignar", "estante": None},
+        "codigo_proveedor": "47849",
         "clave_proveedor": "CODO-LA",
     },
     {
@@ -1706,6 +1732,7 @@ productos_db = [
         "precio_venta": 11.50,
         "unidades": 10,
         "ubicacion": {"zona": "Sin asignar", "estante": None},
+        "codigo_proveedor": "47040",
         "clave_proveedor": "POBA-10G",
     },
     {
@@ -1719,6 +1746,7 @@ productos_db = [
         "precio_venta": 145.00,
         "unidades": 2,
         "ubicacion": {"zona": "Sin asignar", "estante": None},
+        "codigo_proveedor": "20017",
         "clave_proveedor": "APS-12",
     },
     {
@@ -1732,6 +1760,7 @@ productos_db = [
         "precio_venta": 11.50,
         "unidades": 30,
         "ubicacion": {"zona": "Sin asignar", "estante": None},
+        "codigo_proveedor": "22344",
         "clave_proveedor": "DICOF-4512P",
     },
     {
@@ -1745,6 +1774,7 @@ productos_db = [
         "precio_venta": 72.00,
         "unidades": 1,
         "ubicacion": {"zona": "Sin asignar", "estante": None},
+        "codigo_proveedor": "100661",
         "clave_proveedor": "LIPL-120-1-1",
     },
     {
@@ -1758,6 +1788,7 @@ productos_db = [
         "precio_venta": 195.00,
         "unidades": 2,
         "ubicacion": {"zona": "Sin asignar", "estante": None},
+        "codigo_proveedor": "22012",
         "clave_proveedor": "STI-12P",
     },
     {
@@ -1771,6 +1802,7 @@ productos_db = [
         "precio_venta": 115.00,
         "unidades": 3,
         "ubicacion": {"zona": "Sin asignar", "estante": None},
+        "codigo_proveedor": "22674",
         "clave_proveedor": "PEL-8PX",
     },
     {
@@ -1784,6 +1816,7 @@ productos_db = [
         "precio_venta": 183.00,
         "unidades": 2,
         "ubicacion": {"zona": "Sin asignar", "estante": None},
+        "codigo_proveedor": "22851",
         "clave_proveedor": "RE-10PX",
     },
     {
@@ -1797,6 +1830,7 @@ productos_db = [
         "precio_venta": 80.00,
         "unidades": 2,
         "ubicacion": {"zona": "Sin asignar", "estante": None},
+        "codigo_proveedor": "19032",
         "clave_proveedor": "PA-BB",
     },
     {
@@ -1810,6 +1844,7 @@ productos_db = [
         "precio_venta": 80.00,
         "unidades": 2,
         "ubicacion": {"zona": "Sin asignar", "estante": None},
+        "codigo_proveedor": "19034",
         "clave_proveedor": "PA-BM",
     },
     {
@@ -1823,6 +1858,7 @@ productos_db = [
         "precio_venta": 80.00,
         "unidades": 2,
         "ubicacion": {"zona": "Sin asignar", "estante": None},
+        "codigo_proveedor": "19031",
         "clave_proveedor": "PA-NB",
     },
     {
@@ -1836,6 +1872,7 @@ productos_db = [
         "precio_venta": 80.00,
         "unidades": 2,
         "ubicacion": {"zona": "Sin asignar", "estante": None},
+        "codigo_proveedor": "19033",
         "clave_proveedor": "PA-NM",
     },
     {
@@ -1849,6 +1886,7 @@ productos_db = [
         "precio_venta": 80.00,
         "unidades": 2,
         "ubicacion": {"zona": "Sin asignar", "estante": None},
+        "codigo_proveedor": "12732",
         "clave_proveedor": "PA-RSG",
     },
     {
@@ -1862,6 +1900,7 @@ productos_db = [
         "precio_venta": 110.00,
         "unidades": 2,
         "ubicacion": {"zona": "Sin asignar", "estante": None},
+        "codigo_proveedor": "14360",
         "clave_proveedor": "E6013-3",
     },
     {
@@ -1875,6 +1914,7 @@ productos_db = [
         "precio_venta": 85.00,
         "unidades": 3,
         "ubicacion": {"zona": "Sin asignar", "estante": None},
+        "codigo_proveedor": "44815",
         "clave_proveedor": "CLE-1-1/2B",
     },
     {
@@ -1888,6 +1928,7 @@ productos_db = [
         "precio_venta": 30.00,
         "unidades": 1,
         "ubicacion": {"zona": "Sin asignar", "estante": None},
+        "codigo_proveedor": "44645",
         "clave_proveedor": "PIBR-1/2C",
     },
     {
@@ -1901,6 +1942,7 @@ productos_db = [
         "precio_venta": 46.00,
         "unidades": 1,
         "ubicacion": {"zona": "Sin asignar", "estante": None},
+        "codigo_proveedor": "44647",
         "clave_proveedor": "PIBR-1C",
     },
     {
@@ -1914,6 +1956,7 @@ productos_db = [
         "precio_venta": 142.00,
         "unidades": 5,
         "ubicacion": {"zona": "Sin asignar", "estante": None},
+        "codigo_proveedor": "44406",
         "clave_proveedor": "PIBR-1R",
     },
     {
@@ -1927,6 +1970,7 @@ productos_db = [
         "precio_venta": 92.00,
         "unidades": 5,
         "ubicacion": {"zona": "Sin asignar", "estante": None},
+        "codigo_proveedor": "44408",
         "clave_proveedor": "PIBR-1-1/2R",
     },
     {
@@ -1940,6 +1984,7 @@ productos_db = [
         "precio_venta": 27.00,
         "unidades": 5,
         "ubicacion": {"zona": "Sin asignar", "estante": None},
+        "codigo_proveedor": "44199",
         "clave_proveedor": "TAQ-1/4P",
     },
 ]

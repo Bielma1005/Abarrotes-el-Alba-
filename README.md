@@ -75,6 +75,18 @@ ng serve --host 0.0.0.0
 
 Abrir **http://localhost:4200**
 
+### Descargar fotos de ferretería
+
+Las fotos locales no se guardan en Git. Después de instalar las dependencias del
+backend, cada colaboradora puede descargarlas desde Truper con:
+
+```powershell
+cd backend
+python scripts\descargar_imagenes_truper.py
+```
+
+El script omite las fotos que ya existen y genera `backend\reporte_imagenes_truper.csv`.
+
 ### Acceso desde los teléfonos del equipo
 
 La computadora y los teléfonos deben estar conectados a la misma red Wi-Fi.
